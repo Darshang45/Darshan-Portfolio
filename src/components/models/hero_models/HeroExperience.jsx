@@ -55,24 +55,23 @@ const HeroExperience = () => {
   return (
     <div style={{ width: "100%", height: "400px" }}>
       <Canvas
-        camera={{ position: [0, 0, 5] }}
-        dpr={1}
-        gl={{
-          antialias: false,
-          powerPreference: "low-power",
-          alpha: false,
-        }}
-        frameloop="always"
-      >
-        <color attach="background" args={["#222222"]} />
+  camera={{ position: [0, 0, 5] }}
+  dpr={0.5}
+  frameloop="demand"
+  gl={{
+    antialias: false,
+    powerPreference: "low-power",
+    alpha: false,
+  }}
+>
+  <color attach="background" args={["#222222"]} />
+  <ambientLight intensity={1} />
 
-        <ambientLight intensity={1} />
-
-        <mesh>
-          <boxGeometry args={[2, 2, 2]} />
-          <meshNormalMaterial />
-        </mesh>
-      </Canvas>
+  <mesh>
+    <boxGeometry args={[2, 2, 2]} />
+    <meshNormalMaterial />
+  </mesh>
+</Canvas>
     </div>
   );
 };
