@@ -112,6 +112,8 @@ const techStackImgs = [
   },
 ];
 
+
+
 const techStackIcons = [
   {
     name: "React Js",
