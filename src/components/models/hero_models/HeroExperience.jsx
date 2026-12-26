@@ -64,46 +64,41 @@
 
 
 
-
-
 import { Canvas } from "@react-three/fiber";
-import { useMediaQuery } from "react-responsive";
-import { Suspense } from "react";
-
-import { Room } from "./Room";
-import HeroLights from "./HeroLights";
 
 const HeroExperience = () => {
-  const isMobile = useMediaQuery({ query: "(max-width: 768px)" });
-
   return (
-    <Canvas
-      camera={{ position: [0, 0, 15], fov: 45 }}
-      dpr={isMobile ? 0.5 : [1, 2]}
-      gl={{
-        antialias: false,
-        alpha: false,
-        powerPreference: "low-power",
-        stencil: false,
-        depth: true,
+    <div
+      style={{
+        width: "100%",
+        height: "400px",
+        background: "red",
       }}
-      performance={{ min: 0.5 }}
     >
-      <ambientLight intensity={0.5} />
+      <Canvas
+        camera={{ position: [0, 0, 5] }}
+        dpr={0.5}
+        gl={{
+          antialias: false,
+          alpha: false,
+          powerPreference: "low-power",
+        }}
+      >
+        <color attach="background" args={["#222222"]} />
 
-      <Suspense fallback={null}>
-        <HeroLights />
+        <ambientLight intensity={1} />
 
-        <group
-          scale={isMobile ? 0.5 : 1}
-          position={[0, -3.5, 0]}
-          rotation={[0, -Math.PI / 4, 0]}
-        >
-          <Room />
-        </group>
-      </Suspense>
-    </Canvas>
+        <mesh>
+          <boxGeometry args={[2, 2, 2]} />
+          <meshNormalMaterial />
+        </mesh>
+      </Canvas>
+    </div>
   );
 };
 
 export default HeroExperience;
+
+
+
+
