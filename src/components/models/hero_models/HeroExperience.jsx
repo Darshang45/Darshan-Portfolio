@@ -65,16 +65,45 @@
 
 
 import { Canvas } from "@react-three/fiber";
+import { useState } from "react";
 
 const HeroExperience = () => {
+  const [status, setStatus] = useState("Initializing WebGL...");
+
+  const handleCreated = ({ gl }) => {
+    setStatus("WebGL initialized successfully");
+
+    const canvas = gl.domElement;
+
+    canvas.addEventListener("webglcontextlost", (event) => {
+      event.preventDefault();
+      setStatus("ERROR: WEBGL CONTEXT LOST");
+    });
+
+    canvas.addEventListener("webglcontextrestored", () => {
+      setStatus("WebGL context restored");
+    });
+
+    canvas.addEventListener("webglcontextcreationerror", () => {
+      setStatus("ERROR: Context creation failed");
+    });
+  };
+
   return (
-    <div
-      style={{
-        width: "100%",
-        height: "400px",
-        background: "red",
-      }}
-    >
+    <div style={{ width: "100%", height: "400px", background: "red" }}>
+      <div
+        style={{
+          position: "relative",
+          zIndex: 10,
+          padding: "10px",
+          color: "yellow",
+          background: "black",
+          fontSize: "14px",
+        }}
+      >
+        Diagnostic: {status}
+      </div>
+
       <Canvas
         camera={{ position: [0, 0, 5] }}
         dpr={0.5}
@@ -83,6 +112,7 @@ const HeroExperience = () => {
           alpha: false,
           powerPreference: "low-power",
         }}
+        onCreated={handleCreated}
       >
         <color attach="background" args={["#222222"]} />
 
