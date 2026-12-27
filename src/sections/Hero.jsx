@@ -1,13 +1,11 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { useMediaQuery } from "react-responsive";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
-  const isMobile = useMediaQuery({ maxWidth: 768 });
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
@@ -64,18 +62,10 @@ const Hero = () => {
           </div>
         </header>
 
-        {/* RIGHT: 3D Model or Visual */}
+        {/* RIGHT: 3D Model on both mobile and desktop */}
         <figure>
           <div className="hero-3d-layout">
-            {isMobile ? (
-              <img
-                src="/images/hero-section-model.png"
-                alt="3D developer workspace"
-                className="w-full h-full object-contain mt-10"
-              />
-            ) : (
-              <HeroExperience />
-            )}
+            <HeroExperience />
           </div>
         </figure>
       </div>

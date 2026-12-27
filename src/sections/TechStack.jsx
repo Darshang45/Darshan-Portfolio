@@ -1,98 +1,225 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import TitleHeader from "../components/TitleHeader";
-import TechIconCardExperience from "../components/models/tech_logos/TechIconCardExperience";
+import { TechStackCanvas } from "../components/models/tech_logos/TechIconCardExperience";
 import { techStackIcons } from "../constants";
-// import { techStackImgs } from "../constants";
+import {
+  useInViewport,
+  usePerformanceProfile,
+} from "../utils/usePerformanceProfile";
+
+gsap.registerPlugin(ScrollTrigger);
 
 const TechStack = () => {
-  // Animate the tech cards in the skills section
-  useGSAP(() => {
-    // This animation is triggered when the user scrolls to the #skills wrapper
-    // The animation starts when the top of the wrapper is at the center of the screen
-    // The animation is staggered, meaning each card will animate in sequence
-    // The animation ease is set to "power2.inOut", which is a slow-in fast-out ease
-    gsap.fromTo(
-      ".tech-card",
-      {
-        // Initial values
-        y: 50, // Move the cards down by 50px
-        opacity: 0, // Set the opacity to 0
-      },
-      {
-        // Final values
-        y: 0, // Move the cards back to the top
-        opacity: 1, // Set the opacity to 1
-        duration: 1, // Duration of the animation
-        ease: "power2.inOut", // Ease of the animation
-        stagger: 0.2, // Stagger the animation by 0.2 seconds
-        scrollTrigger: {
-          trigger: "#skills", // Trigger the animation when the user scrolls to the #skills wrapper
-          start: "top center", // Start the animation when the top of the wrapper is at the center of the screen
-        },
-      }
-    );
+  const sectionRef = useRef(null);
+  const profile = usePerformanceProfile();
+  const { isInView, hasEntered } = useInViewport(sectionRef, {
+    rootMargin: "350px 0px",
+    threshold: 0,
   });
 
+  // Stable ref objects per card so Drei <View track={ref}> never rebinds unnecessarily
+  const cardRefObjects = useMemo(
+    () => techStackIcons.map(() => ({ current: null })),
+    []
+  );
+
+  // Per-card mutable interaction state (zero React re-renders during drag/animation)
+  const interactionStates = useMemo(
+    () =>
+      techStackIcons.map(() => ({
+        dragging: false,
+        pointerId: null,
+        lastX: 0,
+        lastY: 0,
+        targetX: 0,
+        targetY: 0,
+        velocityY: 0,
+      })),
+    []
+  );
+
+  // Lazy per-card model loading as cards scroll close to the viewport
+  const [loadedCards, setLoadedCards] = useState(() =>
+    techStackIcons.map(() => typeof IntersectionObserver === "undefined")
+  );
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setLoadedCards((prev) => {
+          let changed = false;
+          const next = prev.slice();
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const idx = Number(entry.target.getAttribute("data-tech-index"));
+            if (!Number.isNaN(idx) && !next[idx]) {
+              next[idx] = true;
+              changed = true;
+              observer.unobserve(entry.target);
+            }
+          });
+          return changed ? next : prev;
+        });
+      },
+      { rootMargin: "300px 0px", threshold: 0 }
+    );
+
+    cardRefObjects.forEach((refObj) => {
+      if (refObj.current) {
+        observer.observe(refObj.current);
+      }
+    });
+
+    return () => observer.disconnect();
+  }, [cardRefObjects]);
+
+  // Preserve GSAP entrance animation for tech cards
+  useGSAP(
+    () => {
+      gsap.fromTo(
+        ".tech-card",
+        {
+          y: 50,
+          opacity: 0,
+        },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 1,
+          ease: "power2.inOut",
+          stagger: 0.2,
+          scrollTrigger: {
+            trigger: "#skills",
+            start: "top center",
+          },
+        }
+      );
+    },
+    { scope: sectionRef }
+  );
+
+  // Lightweight horizontal-first pointer drag rotation (scroll-safe via touch-action: pan-y)
+  const handlePointerDown = useCallback(
+    (index) => (event) => {
+      if (event.button !== undefined && event.button !== 0) return;
+      const state = interactionStates[index];
+      if (!state) return;
+
+      state.dragging = true;
+      state.pointerId = event.pointerId;
+      state.lastX = event.clientX;
+      state.lastY = event.clientY;
+      state.velocityY = 0;
+
+      try {
+        event.currentTarget.setPointerCapture(event.pointerId);
+      } catch {
+        // Ignore if pointer capture is unsupported
+      }
+    },
+    [interactionStates]
+  );
+
+  const handlePointerMove = useCallback(
+    (index) => (event) => {
+      const state = interactionStates[index];
+      if (!state || !state.dragging || state.pointerId !== event.pointerId) {
+        return;
+      }
+
+      const dx = event.clientX - state.lastX;
+      const dy = event.clientY - state.lastY;
+      state.lastX = event.clientX;
+      state.lastY = event.clientY;
+
+      const deltaY = dx * 0.012;
+      state.targetY += deltaY;
+      state.velocityY = deltaY * 0.85;
+
+      // Subtle vertical tilt only on mouse/fine pointer so touch scroll stays clean
+      if (event.pointerType === "mouse") {
+        state.targetX = Math.max(
+          -0.45,
+          Math.min(0.45, state.targetX + dy * 0.008)
+        );
+      }
+    },
+    [interactionStates]
+  );
+
+  const handlePointerEnd = useCallback(
+    (index) => (event) => {
+      const state = interactionStates[index];
+      if (!state) return;
+      if (
+        state.pointerId !== null &&
+        event.pointerId !== undefined &&
+        state.pointerId !== event.pointerId
+      ) {
+        return;
+      }
+
+      state.dragging = false;
+      state.pointerId = null;
+    },
+    [interactionStates]
+  );
+
   return (
-    <div id="skills" className="flex-center section-padding">
+    <div id="skills" ref={sectionRef} className="flex-center section-padding">
       <div className="w-full h-full md:px-10 px-5">
         <TitleHeader
           title="How I Can Contribute & My Key Skills"
           sub="🤝 What I Bring to the Table"
         />
         <div className="tech-grid">
-          {/* Loop through the techStackIcons array and create a component for each item. 
-              The key is set to the name of the tech stack icon, and the classnames are set to 
-              card-border, tech-card, overflow-hidden, and group. The xl:rounded-full and rounded-lg 
-              classes are only applied on larger screens. */}
-          {techStackIcons.map((techStackIcon) => (
+          {techStackIcons.map((techStackIcon, index) => (
             <div
               key={techStackIcon.name}
               className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
             >
-              {/* The tech-card-animated-bg div is used to create a background animation when the 
-                  component is hovered. */}
               <div className="tech-card-animated-bg" />
               <div className="tech-card-content">
-                {/* The tech-icon-wrapper div contains the TechIconCardExperience component, 
-                    which renders the 3D model of the tech stack icon. */}
-                <div className="tech-icon-wrapper">
-                  <TechIconCardExperience model={techStackIcon} />
-                </div>
-                {/* The padding-x and w-full classes are used to add horizontal padding to the 
-                    text and make it take up the full width of the component. */}
+                <div
+                  ref={(el) => {
+                    cardRefObjects[index].current = el;
+                  }}
+                  data-tech-index={index}
+                  className="tech-icon-wrapper select-none touch-pan-y cursor-grab active:cursor-grabbing"
+                  onPointerDown={handlePointerDown(index)}
+                  onPointerMove={handlePointerMove(index)}
+                  onPointerUp={handlePointerEnd(index)}
+                  onPointerCancel={handlePointerEnd(index)}
+                  onPointerLeave={handlePointerEnd(index)}
+                />
                 <div className="padding-x w-full">
-                  {/* The p tag contains the name of the tech stack icon. */}
                   <p>{techStackIcon.name}</p>
                 </div>
               </div>
             </div>
           ))}
-
-          {/* This is for the img part */}
-          {/* {techStackImgs.map((techStackIcon, index) => (
-            <div
-              key={index}
-              className="card-border tech-card overflow-hidden group xl:rounded-full rounded-lg"
-            >
-              <div className="tech-card-animated-bg" />
-              <div className="tech-card-content">
-                <div className="tech-icon-wrapper">
-                  <img src={techStackIcon.imgPath} alt="" />
-                </div>
-                <div className="padding-x w-full">
-                  <p>{techStackIcon.name}</p>
-                </div>
-              </div>
-            </div>
-          ))} */}
         </div>
       </div>
+
+      {/* Single shared WebGL Canvas rendering all 14 technology icon <View>s */}
+      {hasEntered && (
+        <TechStackCanvas
+          models={techStackIcons}
+          cardRefObjects={cardRefObjects}
+          loadedCards={loadedCards}
+          interactionStates={interactionStates}
+          profile={profile}
+          isInView={isInView}
+        />
+      )}
     </div>
   );
 };
 
 export default TechStack;
-
