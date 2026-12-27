@@ -95,7 +95,6 @@ const AppShowcase = () => {
               </p>
               <ProjectLinks
                 github="https://github.com/Darshang45/Signalist"
-                inDevelopment={true}
               />
             </div>
 

@@ -311,12 +311,12 @@ const testimonials = [
 const socialImgs = [
   {
     name: "linkedin",
-    imgPath: "/images/linkedin.png",
+    imgPath: "/images/linkedIn1.jpg",
     link: "https://www.linkedin.com/in/darshan-g-gaikwad/"
   },
   {
     name: "Github",
-    imgPath: "/images/github.jpg",
+    imgPath: "/images/github2.jpg",
     link: "https://github.com/Darshang45"
   },
   {

@@ -1,17 +1,18 @@
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-
+import { useMediaQuery } from "react-responsive";
 import AnimatedCounter from "../components/AnimatedCounter";
 import Button from "../components/Button";
 import { words } from "../constants";
 import HeroExperience from "../components/models/hero_models/HeroExperience";
 
 const Hero = () => {
+  const isMobile = useMediaQuery({ maxWidth: 768 });
   useGSAP(() => {
     gsap.fromTo(
       ".hero-text h1",
       { y: 50, opacity: 0 },
-      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" }
+      { y: 0, opacity: 1, stagger: 0.2, duration: 1, ease: "power2.inOut" },
     );
   });
 
@@ -51,8 +52,8 @@ const Hero = () => {
             </div>
 
             <p className="text-white-50 md:text-xl relative z-10 pointer-events-none">
-              Hi, I’m Darshan, a Software Developer based in Pune with a passion for
-              code.
+              Hi, I’m Darshan, a Software Developer based in Pune with a passion
+              for code.
             </p>
 
             <Button
@@ -66,7 +67,15 @@ const Hero = () => {
         {/* RIGHT: 3D Model or Visual */}
         <figure>
           <div className="hero-3d-layout">
-            <HeroExperience />
+            {isMobile ? (
+              <img
+                src="/images/hero-section-model.png"
+                alt="3D developer workspace"
+                className="w-full h-full object-contain mt-10"
+              />
+            ) : (
+              <HeroExperience />
+            )}
           </div>
         </figure>
       </div>
@@ -77,4 +86,3 @@ const Hero = () => {
 };
 
 export default Hero;
-

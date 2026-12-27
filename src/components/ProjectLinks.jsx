@@ -1,7 +1,8 @@
-const ProjectLinks = ({ github, live, inDevelopment }) => {
+
+const ProjectLinks = ({ github, live, inDevelopment = false }) => {
   return (
     <div className="project-links">
-      {github && (
+      {!inDevelopment && github && (
         <a href={github} target="_blank" rel="noopener noreferrer">
           <i className="ri-github-fill"></i>
           GitHub
@@ -12,7 +13,7 @@ const ProjectLinks = ({ github, live, inDevelopment }) => {
       {inDevelopment ? (
         <span className="coming-soon">
           <i className="ri-time-line"></i>
-          Live Demo Coming Soon
+          Coming Soon
         </span>
       ) : live ? (
         <a href={live} target="_blank" rel="noopener noreferrer">
@@ -20,7 +21,12 @@ const ProjectLinks = ({ github, live, inDevelopment }) => {
           Live Demo
           <i className="ri-arrow-up-right-line"></i>
         </a>
-      ) : null}
+      ) : (
+        <span className="coming-soon">
+          <i className="ri-time-line"></i>
+          Live Demo Coming Soon
+        </span>
+      )}
     </div>
   );
 };
