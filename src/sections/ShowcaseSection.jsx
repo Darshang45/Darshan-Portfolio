@@ -95,6 +95,7 @@ const AppShowcase = () => {
               </p>
               <ProjectLinks
                 github="https://github.com/Darshang45/Signalist"
+                live="https://signalist-phi-bice.vercel.app/"
               />
             </div>
 
