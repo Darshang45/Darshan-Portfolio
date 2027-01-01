@@ -4,6 +4,11 @@ Interactive 3D Portfolio Website
 
 A modern, responsive and interactive 3D developer portfolio showcasing my projects, technical skills, professional experience, and journey as a Full Stack Developer.
 
+## 🌐 Live Demo
+
+Explore my portfolio here:
+
+👉 [Darshan Gaikwad — Developer Portfolio](https://darshan-portfolio-one-nu.vercel.app/)
 
 ---
 
@@ -276,4 +281,3 @@ I'd love to connect, collaborate, and discuss interesting opportunities!
 
 **Designed and developed with ❤️ by Darshan Gaikwad**
 
-\</div>
