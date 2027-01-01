@@ -1,28 +1,9 @@
 # 🚀 Darshan Gaikwad — 3D Developer Portfolio
 
-\<div align="center">
+Interactive 3D Portfolio Website
 
-&#x20; \<img src="public/images/readme.png" alt="Darshan Portfolio Banner" width="100%" />
+A modern, responsive and interactive 3D developer portfolio showcasing my projects, technical skills, professional experience, and journey as a Full Stack Developer.
 
-&#x20; \<br />
-
-&#x20; \<h3>Interactive 3D Portfolio Website\</h3>
-
-&#x20; \<p>
-&#x20;   A modern, responsive and interactive 3D developer portfolio showcasing my projects, technical skills, professional experience, and journey as a Full Stack Developer.
-&#x20; \</p>
-
-&#x20; \<p>
-&#x20;   \<a href="[https://github.com/Darshang45](https://github.com/Darshang45)">GitHub\</a> •
-&#x20;   \<a href="[https://www.linkedin.com/in/darshan-g-gaikwad/](https://www.linkedin.com/in/darshan-g-gaikwad/)">LinkedIn\</a> •
-&#x20;   \<a href="mailto\:darshangaikwad6712\@gmail.com">Email\</a>
-&#x20; \</p>
-
-&#x20; \<br />
-
-&#x20; \<img src="[https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge\&logo=react\&logoColor=black)" />   \<img src="[https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white](https://img.shields.io/badge/Three.js-000000?style=for-the-badge\&logo=three.js\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge&logo=greensock&logoColor=white](https://img.shields.io/badge/GSAP-88CE02?style=for-the-badge\&logo=greensock\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge\&logo=tailwind-css\&logoColor=white)" />   \<img src="[https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge\&logo=vite\&logoColor=white)" />
-
-\</div>
 
 ---
 
@@ -138,18 +119,6 @@ A platform focused on delivering personalized financial news and market insights
 **Healthcare Management Platform**
 
 A web-based application designed to simplify healthcare-related interactions and improve the management of clinic services.
-
-### 4. Wanderlust
-
-**Travel and Accommodation Platform**
-
-A web application inspired by travel and accommodation booking platforms, focusing on property listings and user interactions.
-
-### 5. Social Media Dashboard
-
-**Real-Time Social Media Application**
-
-A full-stack social media application featuring user profiles, posts, interactions, and real-time communication.
 
 *Note: Some projects are actively under development.*
 
@@ -302,7 +271,6 @@ I'd love to connect, collaborate, and discuss interesting opportunities!
 
 ---
 
-\<div align="center">
 
 ### ⭐ If you like this project, consider giving it a star!
 
