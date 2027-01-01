@@ -169,13 +169,13 @@ Make sure you have the following installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Darshang45/Darshan_Portfolio.git
+git clone https://github.com/Darshang45/Darshan-Portfolio.git
 ```
 
 ### 2. Navigate to the Project Directory
 
 ```bash
-cd Darshan_Portfolio
+cd Darshan-Portfolio
 ```
 
 ### 3. Install Dependencies
